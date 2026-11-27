@@ -30,6 +30,11 @@ class SwaggerSchemaMapperTest {
     private final SpringwolfConfigProperties configProperties = new SpringwolfConfigProperties();
     private final SwaggerSchemaMapper swaggerSchemaMapper = new SwaggerSchemaMapper(configProperties);
 
+    private enum TestEnum {
+        DOG,
+        CAT
+    }
+
     @AfterEach
     void tearDown() {
         configProperties
@@ -432,6 +437,21 @@ class SwaggerSchemaMapperTest {
 
             // then
             assertThat(componentSchema.getSchema().getEnumValues()).isEqualTo(schema.getEnum());
+        }
+
+        @Test
+        void mapEnumObjectsByName() {
+            // given
+            ObjectSchema schema = new ObjectSchema();
+            schema.setEnum(List.of(TestEnum.DOG, TestEnum.CAT));
+            schema.setExample("\"DOG\"");
+
+            // when
+            ComponentSchema componentSchema = swaggerSchemaMapper.mapSchema(schema);
+
+            // then
+            assertThat(componentSchema.getSchema().getEnumValues()).containsExactly("DOG", "CAT");
+            assertThat(componentSchema.getSchema().getExamples()).containsExactly("DOG");
         }
 
         @Test

@@ -56,4 +56,25 @@ class ExampleFormatterTest {
         // then
         assertThat(result).isNull();
     }
+
+    @Test
+    void processesEnumExampleByName() {
+        assertThat(ExampleFormatter.processEnumExample(TestEnum.DOG)).isEqualTo("DOG");
+    }
+
+    @Test
+    void removesJsonQuotesFromEnumExample() {
+        assertThat(ExampleFormatter.processEnumExample("\"DOG\"")).isEqualTo("DOG");
+    }
+
+    @Test
+    void removesLombokToStringSuffixFromEnumExample() {
+        assertThat(ExampleFormatter.processEnumExample("MessageStatus.OK(value=200, reasonPhrase=OK)"))
+                .isEqualTo("OK");
+    }
+
+    private enum TestEnum {
+        DOG,
+        CAT
+    }
 }

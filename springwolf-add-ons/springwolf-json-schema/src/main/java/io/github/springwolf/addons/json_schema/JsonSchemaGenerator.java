@@ -73,7 +73,7 @@ public class JsonSchemaGenerator {
         if (schema.getEnumValues() != null) {
             ArrayNode arrayNode = jsonMapper.createArrayNode();
             for (Object property : schema.getEnumValues()) {
-                arrayNode.add(property == null ? null : property.toString());
+                arrayNode.add(property == null ? null : enumValueToString(property));
             }
             node.set("enum", arrayNode);
         }
@@ -153,6 +153,19 @@ public class JsonSchemaGenerator {
         }
 
         return node;
+    }
+
+    private String enumValueToString(Object value) {
+        if (value instanceof Enum<?> enumValue) {
+            return enumValue.name();
+        }
+        String stringValue = value.toString();
+        int lastDot = stringValue.lastIndexOf('.');
+        int openingParenthesis = stringValue.indexOf('(', lastDot + 1);
+        if (lastDot > 0 && openingParenthesis > lastDot + 1 && stringValue.endsWith(")")) {
+            return stringValue.substring(lastDot + 1, openingParenthesis);
+        }
+        return stringValue;
     }
 
     private JsonNode buildProperties(
