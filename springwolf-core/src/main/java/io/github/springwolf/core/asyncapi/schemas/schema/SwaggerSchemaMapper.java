@@ -207,7 +207,14 @@ public class SwaggerSchemaMapper {
         builder.minItems(swaggerSchema.getMinItems());
         builder.maxItems(swaggerSchema.getMaxItems());
 
-        return builder.build();
+        SchemaObject asyncApiSchema = builder.build();
+
+        if (swaggerSchema.getExtensions() != null
+                && !swaggerSchema.getExtensions().isEmpty()) {
+            asyncApiSchema.setExtensionFields(new HashMap<>(swaggerSchema.getExtensions()));
+        }
+
+        return asyncApiSchema;
     }
 
     private static void assignType(
@@ -330,6 +337,11 @@ public class SwaggerSchemaMapper {
             asyncApiSchema
                     .getProperties()
                     .forEach((name, property) -> swaggerSchema.addProperty(name, mapToSwagger(property)));
+        }
+
+        Map<String, Object> extensions = asyncApiSchema.getExtensionFields();
+        if (extensions != null && !extensions.isEmpty()) {
+            swaggerSchema.setExtensions(new HashMap<>(extensions));
         }
 
         return swaggerSchema;

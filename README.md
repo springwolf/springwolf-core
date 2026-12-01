@@ -236,6 +236,7 @@ To contribute, start with the [contribution guide](CONTRIBUTING.md).
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/itsmib"><img src="https://avatars.githubusercontent.com/u/175726682?v=4&size=100" width="100px" height="100px" alt="Noorul Misbah"/><br /><sub><b>Noorul Misbah</b></sub></a><br /><a href="https://github.com/stavshamir/Springwolf/commits?author=itsmib" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/AZapata27"><img src="https://avatars.githubusercontent.com/u/42261349?v=4&size=100" width="100px" height="100px" alt="Andres Zapata"/><br /><sub><b>Andres Zapata</b></sub></a><br /><a href="https://github.com/stavshamir/Springwolf/commits?author=AZapata27" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/GoldGshok"><img src="https://avatars.githubusercontent.com/u/15470541?v=4&size=100" width="100px" height="100px" alt="GoldGshok"/><br /><sub><b>GoldGshok</b></sub></a><br /><a href="https://github.com/stavshamir/Springwolf/commits?author=GoldGshok" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
