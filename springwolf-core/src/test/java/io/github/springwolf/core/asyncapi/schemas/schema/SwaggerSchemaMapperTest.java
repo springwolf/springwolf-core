@@ -664,6 +664,40 @@ class SwaggerSchemaMapperTest {
             assertThat(componentSchema.getSchema()).isNotNull();
             assertThat(componentSchema.getSchema().getMaxItems()).isEqualTo(schema.getMaxItems());
         }
+
+        @Test
+        void mapExtensions() {
+            // given
+            ObjectSchema schema = new ObjectSchema();
+            schema.addExtension("x-test-extension", "test-value");
+            schema.addExtension("x-another-test-extension", "another-test-value");
+
+            // when
+            ComponentSchema componentSchema = swaggerSchemaMapper.mapSchema(schema);
+
+            // then
+            assertThat(componentSchema.getSchema()).isNotNull();
+            assertThat(componentSchema.getSchema().getExtensionFields()).isEqualTo(schema.getExtensions());
+        }
+
+        @Test
+        void mapPropertyExtensions() {
+            // given
+            ObjectSchema schema = new ObjectSchema();
+            ObjectSchema property = new ObjectSchema();
+            property.addExtension("x-test-extension", "test-value");
+
+            schema.addProperty("property", property);
+
+            // when
+            ComponentSchema componentSchema = swaggerSchemaMapper.mapSchema(schema);
+
+            // then
+            ComponentSchema mappedProperty = (ComponentSchema)
+                    componentSchema.getSchema().getProperties().get("property");
+
+            assertThat(mappedProperty.getSchema().getExtensionFields()).isEqualTo(property.getExtensions());
+        }
     }
 
     @Nested
@@ -850,6 +884,38 @@ class SwaggerSchemaMapperTest {
 
             // then
             assertThat(swaggerSchema).isSameAs(schema);
+        }
+
+        @Test
+        void mapExtensions() {
+            // given
+            SchemaObject schema = new SchemaObject();
+            schema.setExtensionFields(Map.of("x-test-extension", "test-value"));
+
+            // when
+            Schema<?> swaggerSchema = swaggerSchemaMapper.mapToSwagger(schema);
+
+            // then
+            assertThat(swaggerSchema.getExtensions()).isEqualTo(schema.getExtensionFields());
+        }
+
+        @Test
+        void mapPropertyExtensions() {
+            // given
+            SchemaObject property = new SchemaObject();
+            property.setType(Set.of(SchemaType.STRING.getValue()));
+            property.setExtensionFields(Map.of("x-test-extension", "test-value"));
+
+            SchemaObject schema = new SchemaObject();
+            schema.setProperties(Map.of("property", ComponentSchema.of(property)));
+
+            // when
+            Schema<?> swaggerSchema = swaggerSchemaMapper.mapToSwagger(schema);
+
+            // then
+            assertThat(swaggerSchema.getProperties()).hasSize(1);
+            Schema<?> mappedProperty = (Schema<?>) swaggerSchema.getProperties().get("property");
+            assertThat(mappedProperty.getExtensions()).isEqualTo(property.getExtensionFields());
         }
     }
 }
