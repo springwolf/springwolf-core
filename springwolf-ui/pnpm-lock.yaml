@@ -39,8 +39,8 @@ importers:
         specifier: ^22.3.2
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2))(@angular/platform-browser@22.3.2(@angular/animations@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2)))(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2)))(rxjs@7.8.2)
       '@fontsource/roboto':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -761,8 +761,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/roboto@5.3.0':
-    resolution: {integrity: sha512-BapRJOWYP+LZ21zp+wBQjfpPYKRoxc4LspJ/RLuI+HSMBD5u/X4O+ESDrSvEqDSy0rAl7GwBJ+09mdc16cVQ1Q==}
+  '@fontsource/roboto@5.3.1':
+    resolution: {integrity: sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw==}
 
   '@harperfast/extended-iterable@1.0.3':
     resolution: {integrity: sha512-sSAYhQca3rDWtQUHSAPeO7axFIUJOI6hn1gjRC5APVE1a90tuyT8f5WIgRsFhhWA7htNkju2veB9eWL6YHi/Lw==}
@@ -5097,7 +5097,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/roboto@5.3.0': {}
+  '@fontsource/roboto@5.3.1': {}
 
   '@harperfast/extended-iterable@1.0.3':
     optional: true

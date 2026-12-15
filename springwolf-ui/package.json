@@ -24,7 +24,7 @@
     "@angular/platform-browser": "^22.3.2",
     "@angular/platform-browser-dynamic": "^22.3.2",
     "@angular/router": "^22.3.2",
-    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/roboto": "^5.3.1",
     "ajv": "^8.20.0",
     "material-icons": "^1.13.14",
     "ngx-markdown": "^22.1.1",
