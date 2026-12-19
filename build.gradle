@@ -7,6 +7,7 @@ plugins {
     alias libs.plugins.owasp.dependencycheck
     alias libs.plugins.spotless
     alias libs.plugins.docker.spring.boot apply false
+    alias libs.plugins.extra.java.module.info apply false
 }
 
 applyDotEnvFileAsGradleProperties()
@@ -31,6 +32,47 @@ allprojects {
     apply plugin: 'maven-publish'
     apply plugin: 'signing'
     apply plugin: 'com.diffplug.spotless'
+    apply plugin: 'org.gradlex.extra-java-module-info'
+
+    extraJavaModuleInfo {
+        failOnMissingModuleInfo = false
+        module('io.swagger.core.v3:swagger-core', 'io.swagger.v3.core') {
+            exportAllPackages()
+            requiresTransitive('io.swagger.v3.oas.models')
+            requiresTransitive('tools.jackson.core')
+            requiresTransitive('tools.jackson.databind')
+            requiresTransitive('com.fasterxml.jackson.annotation')
+        }
+        module('io.swagger.core.v3:swagger-models', 'io.swagger.v3.oas.models') {
+            exportAllPackages()
+            requiresTransitive('com.fasterxml.jackson.annotation')
+        }
+        automaticModule('org.apache.kafka:kafka-clients', 'kafka.clients')
+        automaticModule('org.springframework.cloud:spring-cloud-function-context', 'spring.cloud.function.context')
+        automaticModule('org.springframework.cloud:spring-cloud-function-core', 'spring.cloud.function.core')
+        automaticModule('io.awspring.cloud:spring-cloud-aws-core', 'spring.cloud.aws.core')
+        automaticModule('io.awspring.cloud:spring-cloud-aws-sns', 'spring.cloud.aws.sns')
+        automaticModule('io.awspring.cloud:spring-cloud-aws-sqs', 'spring.cloud.aws.sqs')
+        module('io.netty:netty-codec-marshalling', 'io.netty.codec.marshalling') {
+            patchRealModule()
+            exports('io.netty.handler.codec.marshalling')
+            requires('io.netty.buffer')
+            requires('io.netty.codec')
+            requires('io.netty.common')
+            requires('io.netty.transport')
+            requiresStatic('org.jboss.marshalling')
+        }
+        module('io.netty:netty-codec-protobuf', 'io.netty.codec.protobuf') {
+            patchRealModule()
+            exports('io.netty.handler.codec.protobuf')
+            requires('io.netty.buffer')
+            requires('io.netty.codec')
+            requires('io.netty.common')
+            requires('io.netty.transport')
+            requiresStatic('com.google.protobuf')
+            requiresStatic('protobuf.javanano')
+        }
+    }
 
     group = 'io.github.springwolf'
     version = System.getProperty("SPRINGWOLF_VERSION")
@@ -40,9 +82,34 @@ allprojects {
         targetCompatibility = JavaVersion.VERSION_17
     }
     tasks.withType(JavaCompile).configureEach {
-        options.compilerArgs += ['-Xlint:deprecation']
+        options.compilerArgs += [
+                '-Xlint:deprecation',
+                '-Xlint:requires-transitive-automatic',
+                '-Werror'
+        ]
     }
-
+    tasks.register('verifyModulePath', Exec) {
+        group = 'verification'
+        description = 'Checks the compiled module descriptor and dependencies with jdeps'
+        dependsOn tasks.named('jar')
+        def moduleInfo = file('src/main/java/module-info.java')
+        onlyIf { moduleInfo.exists() }
+        def moduleDeclaration = moduleInfo.exists()
+                ? (moduleInfo.text =~ /module\s+([\w.]+)\s*\{/)
+                : null
+        if (moduleDeclaration != null && moduleDeclaration.find()) {
+            def moduleName = moduleDeclaration.group(1)
+            executable = new File(System.getProperty('java.home'), 'bin/jdeps').absolutePath
+            args '--multi-release', '17', '--check', moduleName
+            doFirst {
+                args '--module-path', project.files(
+                        tasks.named('jar').get().archiveFile,
+                        configurations.compileClasspath,
+                        configurations.runtimeClasspath
+                ).asPath
+            }
+        }
+    }
     javadoc {
         // Disable: warning: no comment
         options.addStringOption('Xdoclint:none', '-quiet')
@@ -71,7 +138,7 @@ allprojects {
 
         java {
             targetExclude 'build/**'
-            palantirJavaFormat()
+            palantirJavaFormat("2.28.0")
 
             licenseHeader("// SPDX-License-Identifier: Apache-2.0", "package|import|public")
 
@@ -95,6 +162,7 @@ allprojects {
 
     test {
         dependsOn spotlessApply // Automatically fix code formatting if possible
+        dependsOn verifyModulePath
 
         minHeapSize = "128m" // initial heap size
         maxHeapSize = "1024m" // maximum heap size

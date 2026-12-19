@@ -8,11 +8,21 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+    permitUsedUndeclared platform(SpringBootPlugin.BOM_COORDINATES)
+    permitUsedUndeclared libs.jspecify
+    permitUsedUndeclared libs.slf4j.api
+    permitUsedUndeclared libs.spring.boot
+    permitUsedUndeclared libs.spring.boot.autoconfigure
+    permitUsedUndeclared libs.spring.context
+    permitUsedUndeclared libs.spring.core
+    permitUsedUndeclared libs.spring.web
+
     api project(":springwolf-asyncapi")
     api project(":springwolf-core")
     api project(":springwolf-bindings")
     permitUnusedDeclared project(":springwolf-bindings")
-    compileOnly project(":springwolf-web")
+    compileOnlyApi project(":springwolf-web")
     permitUsedUndeclared project(":springwolf-asyncapi")
     permitUsedUndeclared project(":springwolf-core")
     permitUsedUndeclared project(":springwolf-web")
@@ -28,12 +38,12 @@ dependencies {
     annotationProcessor platform(SpringBootPlugin.BOM_COORDINATES)
     annotationProcessor libs.spring.boot.configuration.processor
 
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
+    api platform(SpringBootPlugin.BOM_COORDINATES)
     implementation libs.spring.boot
-    implementation libs.spring.boot.autoconfigure
-    implementation libs.spring.context
-    implementation libs.spring.core
-    implementation libs.spring.jms
+    api libs.spring.boot.autoconfigure
+    api libs.spring.context
+    api libs.spring.core
+    api libs.spring.jms
     compileOnly libs.spring.web
 
     testImplementation libs.assertj.core

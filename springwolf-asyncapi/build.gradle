@@ -6,12 +6,14 @@ plugins {
 }
 
 dependencies {
-    implementation libs.swagger.core
-    implementation libs.jakarta.validation.api
+    permitUsedUndeclared libs.lombok
 
-    implementation libs.jackson.core
-    implementation libs.jackson.annotations
-    implementation libs.jackson.databind
+    implementation libs.swagger.core
+    api libs.jakarta.validation.api
+
+    api libs.jackson.core
+    api libs.jackson.annotations
+    api libs.jackson.databind
     implementation libs.jackson.dataformat.yaml
 
     compileOnly libs.lombok

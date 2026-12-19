@@ -9,31 +9,31 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+
     api project(":springwolf-asyncapi")
     testRuntimeOnly project(":springwolf-add-ons:springwolf-common-model-converters")
 
     implementation libs.swagger.annotations
-    implementation libs.swagger.core
-
-    implementation libs.jackson.annotations
-    implementation libs.jackson.core
-    implementation libs.jackson.databind
+    api libs.swagger.core
+    api libs.jackson.annotations
+    api libs.jackson.core
+    api libs.jackson.databind
     implementation libs.jackson.dataformat.yaml
 
     annotationProcessor platform(SpringBootPlugin.BOM_COORDINATES)
     compileOnly platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation libs.spring.boot
-
-    implementation libs.spring.boot.autoconfigure
-    implementation libs.spring.context
+    api platform(SpringBootPlugin.BOM_COORDINATES)
+    api libs.spring.boot
+    api libs.spring.boot.autoconfigure
+    api libs.spring.context
     implementation libs.spring.messaging
     implementation libs.spring.beans
-    implementation libs.spring.core
+    api libs.spring.core
 
-    implementation libs.swagger.models
+    api libs.swagger.models
     implementation libs.jspecify
-    implementation libs.jakarta.validation.api
+    api libs.jakarta.validation.api
 
     implementation libs.slf4j.api
 

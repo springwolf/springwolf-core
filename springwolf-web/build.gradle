@@ -8,23 +8,33 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+    permitUsedUndeclared platform(SpringBootPlugin.BOM_COORDINATES)
+    permitUsedUndeclared libs.jspecify
+    permitUsedUndeclared libs.spring.boot.actuator
+    permitUsedUndeclared libs.spring.beans
+    permitUsedUndeclared libs.spring.context
+    permitUsedUndeclared libs.spring.core
+    permitUsedUndeclared libs.spring.web
+    permitUsedUndeclared libs.spring.webmvc
+
     api project(":springwolf-asyncapi")
     api project(":springwolf-core")
 
-    implementation libs.jackson.core
-    implementation libs.jackson.databind
+    api libs.jackson.core
+    api libs.jackson.databind
 
     annotationProcessor platform(SpringBootPlugin.BOM_COORDINATES)
     compileOnly platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
+    api platform(SpringBootPlugin.BOM_COORDINATES)
 
-    implementation libs.spring.boot.autoconfigure
-    compileOnly libs.spring.boot.actuator
-    implementation libs.spring.context
-    implementation libs.spring.beans
+    api libs.spring.boot.autoconfigure
+    compileOnlyApi libs.spring.boot.actuator
+    api libs.spring.context
+    api libs.spring.beans
     implementation libs.spring.core
-    implementation libs.spring.web
-    compileOnly libs.spring.webmvc
+    api libs.spring.web
+    compileOnlyApi libs.spring.webmvc
 
     implementation libs.slf4j.api
     implementation libs.jspecify

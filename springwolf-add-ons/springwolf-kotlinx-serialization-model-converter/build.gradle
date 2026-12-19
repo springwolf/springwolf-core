@@ -10,19 +10,25 @@ plugins {
     alias libs.plugins.kotlin.serialization
 }
 
+tasks.named('compileJava', JavaCompile).configure {
+    options.compilerArgs += [
+        "--patch-module=io.github.springwolf.addons.kotlinx.serialization.model.converter=${layout.buildDirectory.dir('classes/kotlin/main').get().asFile}"
+    ]
+}
+
 dependencies {
     api project(":springwolf-core")
 
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation libs.spring.context
+    api platform(SpringBootPlugin.BOM_COORDINATES)
+    api libs.spring.context
     implementation libs.spring.boot.autoconfigure
 
-    implementation libs.swagger.core
-    implementation libs.swagger.models
+    api libs.swagger.core
+    api libs.swagger.models
 
     implementation libs.jetbrains.annotations
     implementation libs.kotlinx.serialization.core.jvm
-    implementation libs.kotlin.reflect
+    api libs.kotlin.reflect
 
     testImplementation libs.junit.jupiter.api
     testRuntimeOnly libs.junit.jupiter

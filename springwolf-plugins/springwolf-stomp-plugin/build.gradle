@@ -8,6 +8,9 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+    permitUsedUndeclared libs.jspecify
+
     api project(":springwolf-asyncapi")
     api project(":springwolf-core")
     api project(":springwolf-bindings")
@@ -24,12 +27,12 @@ dependencies {
     annotationProcessor libs.spring.boot.configuration.processor
 
     runtimeOnly platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation libs.spring.context
+    api platform(SpringBootPlugin.BOM_COORDINATES)
+    api libs.spring.context
     implementation libs.spring.boot
-    implementation libs.spring.boot.autoconfigure
-    implementation libs.spring.core
-    implementation libs.spring.messaging
+    api libs.spring.boot.autoconfigure
+    api libs.spring.core
+    api libs.spring.messaging
 
     testImplementation libs.mockito.core
 

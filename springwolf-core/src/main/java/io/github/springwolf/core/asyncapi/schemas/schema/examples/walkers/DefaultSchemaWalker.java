@@ -245,10 +245,10 @@ public class DefaultSchemaWalker<T, R> implements SchemaWalker<R> {
 
     private Optional<T> getFallbackExampleSchemaStringForFormat(String schemaFormat, Schema<?> schema) {
         return switch (schemaFormat) {
-            case "int32", "int64" ->
-                exampleValueGenerator.createStringExample(DEFAULT_INTEGER_EXAMPLE.toString(), schema);
-            case "float", "double" ->
-                exampleValueGenerator.createStringExample(DEFAULT_NUMBER_EXAMPLE.toString(), schema);
+            case "int32", "int64" -> exampleValueGenerator.createStringExample(
+                    DEFAULT_INTEGER_EXAMPLE.toString(), schema);
+            case "float", "double" -> exampleValueGenerator.createStringExample(
+                    DEFAULT_NUMBER_EXAMPLE.toString(), schema);
             default -> exampleValueGenerator.createUnknownSchemaStringFormatExample(schemaFormat);
         };
     }
