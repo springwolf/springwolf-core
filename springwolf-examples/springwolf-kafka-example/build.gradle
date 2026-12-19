@@ -124,20 +124,3 @@ protobuf {
         artifact = libs.protoc.get()
     }
 }
-
-afterEvaluate {
-    tasks {
-        forkedSpringBootRun {
-            dependsOn bootJar
-            dependsOn compileTestJava
-            dependsOn dockerCreateDockerfile
-            dependsOn dockerBuildImage
-            dependsOn dockerSyncBuildContext
-            dependsOn jar
-            dependsOn processTestResources
-            dependsOn spotlessJava
-            dependsOn spotlessKotlin
-            doNotTrackState("See https://github.com/springdoc/springdoc-openapi-gradle-plugin/issues/102")
-        }
-    }
-}
