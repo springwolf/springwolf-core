@@ -10,6 +10,9 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+    permitUnusedDeclared libs.jakarta.jms.api
+
     implementation project(":springwolf-core")
     implementation project(":springwolf-bindings")
     implementation project(":springwolf-plugins:springwolf-jms")

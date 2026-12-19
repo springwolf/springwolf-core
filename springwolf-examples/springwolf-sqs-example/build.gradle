@@ -10,6 +10,9 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+    permitUnusedDeclared libs.spring.web
+
     implementation project(":springwolf-core")
     implementation project(":springwolf-plugins:springwolf-sqs")
     permitUnusedDeclared project(":springwolf-plugins:springwolf-sqs")

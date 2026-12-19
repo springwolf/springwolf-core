@@ -12,14 +12,15 @@ dependencies {
     api project(":springwolf-core")
 
     implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation libs.spring.context
+    add("apiHelper", platform(SpringBootPlugin.BOM_COORDINATES))
+    api libs.spring.context
 
     implementation libs.jackson.annotations
     implementation libs.jackson.databind
 
     implementation libs.swagger.annotations
-    implementation libs.swagger.core
-    implementation libs.swagger.models
+    api libs.swagger.core
+    api libs.swagger.models
 
     implementation libs.money.api
 

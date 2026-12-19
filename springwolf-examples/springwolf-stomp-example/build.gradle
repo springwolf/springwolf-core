@@ -10,6 +10,8 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+
     implementation project(":springwolf-core")
     implementation project(":springwolf-plugins:springwolf-stomp")
     permitUnusedDeclared project(":springwolf-plugins:springwolf-stomp")
