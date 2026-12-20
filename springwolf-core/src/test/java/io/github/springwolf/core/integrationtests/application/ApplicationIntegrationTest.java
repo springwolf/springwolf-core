@@ -327,13 +327,13 @@ public class ApplicationIntegrationTest {
                             .getExamples()
                             .get(0)
                             .toString())
-                    .isEqualTo("{\"myEnumObjectField\":\"\\\"DOG\\\"\"}");
+                    .isEqualTo("{\"myEnumObjectField\":\"DOG\"}");
             assertThat(schemas.get(myEnumObjectSchemaName)
                             .getSchema()
                             .getExamples()
                             .get(0)
                             .toString())
-                    .isEqualTo("\"DOG\"");
+                    .isEqualTo("DOG");
         }
     }
 
