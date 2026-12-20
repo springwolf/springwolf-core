@@ -32,7 +32,8 @@ class DefaultMessagesServiceTest {
 
         String actualDefinitions =
                 jsonMapper.writerWithDefaultPrettyPrinter().writeValueAsString(messagesService.getMessages());
-        String expected = """
+        String expected =
+                """
                         {
                           "messageName1" : {
                             "name" : "messageName1"
@@ -40,7 +41,8 @@ class DefaultMessagesServiceTest {
                           "messageName2" : {
                             "name" : "messageName2"
                           }
-                        }""".stripIndent();
+                        }"""
+                        .stripIndent();
 
         assertThat(actualDefinitions).isEqualTo(expected);
     }

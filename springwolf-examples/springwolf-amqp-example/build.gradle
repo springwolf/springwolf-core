@@ -10,6 +10,8 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+
     implementation project(":springwolf-asyncapi")
     permitUsedUndeclared project(":springwolf-asyncapi")
     implementation project(":springwolf-core")

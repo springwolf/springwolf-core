@@ -8,20 +8,22 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+
     api project(":springwolf-core")
     api project(":springwolf-asyncapi")
 
     implementation libs.jspecify
 
-    implementation libs.jackson.core
+    api libs.jackson.core
     implementation libs.jackson.databind
 
     testImplementation libs.swagger.models
 
     implementation libs.slf4j.api
 
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation libs.spring.context
+    api platform(SpringBootPlugin.BOM_COORDINATES)
+    api libs.spring.context
 
     annotationProcessor libs.lombok
     compileOnly libs.lombok

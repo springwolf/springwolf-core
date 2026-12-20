@@ -19,9 +19,7 @@ public class OneOfPayloadApplication {
         public void listen(Payload payload) {}
     }
 
-    public record Payload(
-            @Schema(oneOf = {OperationA.class, OperationB.class})
-            Object operation) {}
+    public record Payload(@Schema(oneOf = {OperationA.class, OperationB.class}) Object operation) {}
 
     public record OperationA(String valueA) {}
 

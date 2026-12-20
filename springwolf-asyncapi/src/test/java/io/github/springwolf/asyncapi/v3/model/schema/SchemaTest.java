@@ -22,7 +22,8 @@ class SchemaTest {
                 .format("email")
                 .build();
 
-        String example = """
+        String example =
+                """
                 {
                   "type": "string",
                   "format": "email"
@@ -50,7 +51,8 @@ class SchemaTest {
                                         .build()))
                 .build();
 
-        String example = """
+        String example =
+                """
                 {
                   "type": "object",
                   "required": [
@@ -83,7 +85,8 @@ class SchemaTest {
                         .build()))
                 .build();
 
-        var example = """
+        var example =
+                """
                 {
                   "type": "object",
                   "additionalProperties": {
@@ -101,7 +104,8 @@ class SchemaTest {
                 .additionalProperties(ComponentSchema.of(SchemaReference.toSchema("ComplexModel")))
                 .build();
 
-        var example = """
+        var example =
+                """
                 {
                   "type": "object",
                   "additionalProperties": {
@@ -130,7 +134,8 @@ class SchemaTest {
                 .examples(List.of(Map.of("name", "Puma", "id", 1)))
                 .build();
 
-        var example = """
+        var example =
+                """
                 {
                   "type": "object",
                   "properties": {
@@ -166,7 +171,8 @@ class SchemaTest {
                 .required(List.of("anySchema"))
                 .build();
 
-        var example = """
+        var example =
+                """
                 {
                   "type": "object",
                   "required": [
@@ -217,7 +223,8 @@ class SchemaTest {
                                                 .build())))
                                 .build()));
 
-        var example = """
+        var example =
+                """
                 {
                   "schemas": {
                     "ErrorModel": {
@@ -294,11 +301,12 @@ class SchemaTest {
                                                         SchemaObject.builder()
                                                                 .type(Set.of(SchemaType.STRING.getValue()))
                                                                 .description("The measured skill for hunting")
-                                                                .enumValues(List.of(
-                                                                        "clueless",
-                                                                        "lazy",
-                                                                        "adventurous",
-                                                                        "aggressive"))
+                                                                .enumValues(
+                                                                        List.of(
+                                                                                "clueless",
+                                                                                "lazy",
+                                                                                "adventurous",
+                                                                                "aggressive"))
                                                                 .build()))
                                                 .required(List.of("huntingSkill"))
                                                 .build())))
@@ -342,7 +350,8 @@ class SchemaTest {
                                                 .required(List.of("color"))
                                                 .build())))
                                 .build()));
-        var example = """
+        var example =
+                """
                 {
                   "schemas": {
                     "Pet": {

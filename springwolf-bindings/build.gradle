@@ -8,13 +8,15 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+
     api project(":springwolf-asyncapi")
     api project(":springwolf-core")
 
-    implementation platform(SpringBootPlugin.BOM_COORDINATES)
-    implementation libs.spring.context
-    implementation libs.spring.core
-    implementation libs.spring.boot.autoconfigure
+    api platform(SpringBootPlugin.BOM_COORDINATES)
+    api libs.spring.context
+    api libs.spring.core
+    api libs.spring.boot.autoconfigure
     implementation libs.slf4j.api
     implementation libs.jspecify
 

@@ -128,7 +128,8 @@ class SpringwolfJmsControllerIntegrationTest {
 
     @Test
     void controllerShouldReturnBadRequestIfPayloadIsEmpty() throws Exception {
-        String content = """
+        String content =
+                """
                             {
                               "bindings": null,
                               "headers": null,
@@ -144,7 +145,8 @@ class SpringwolfJmsControllerIntegrationTest {
 
     @Test
     void controllerShouldAcceptIfPayloadIsNotSet() throws Exception {
-        String content = """
+        String content =
+                """
                             {
                               "bindings": null,
                               "headers": null
@@ -161,7 +163,8 @@ class SpringwolfJmsControllerIntegrationTest {
     void controllerShouldReturnNotFoundIfNoJmsPublisherIsEnabled() throws Exception {
         when(springwolfJmsPublisher.isEnabled()).thenReturn(false);
 
-        String content = """
+        String content =
+                """
                         {
                           "bindings": null,
                           "headers": null,
@@ -177,7 +180,8 @@ class SpringwolfJmsControllerIntegrationTest {
     void controllerShouldCallJmsPublisherIfOnlyPayloadIsSend() throws Exception {
         when(springwolfJmsPublisher.isEnabled()).thenReturn(true);
 
-        String content = """
+        String content =
+                """
                         {
                           "bindings": null,
                           "headers": null,
@@ -200,7 +204,8 @@ class SpringwolfJmsControllerIntegrationTest {
     void controllerShouldCallJmsPublisherIfPayloadAndHeadersAreSend() throws Exception {
         when(springwolfJmsPublisher.isEnabled()).thenReturn(true);
 
-        String content = """
+        String content =
+                """
                         {
                           "bindings": null,
                           "headers": {
