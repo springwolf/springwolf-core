@@ -80,6 +80,13 @@ public class SwaggerSchemaMapper {
         };
     }
 
+    private Object processExample(Schema<?> swaggerSchema, Object example) {
+        if (swaggerSchema.getEnum() != null) {
+            return ExampleFormatter.processEnumExample(example);
+        }
+        return ExampleFormatter.processExampleObject(example);
+    }
+
     /**
      * transforms the given Swagger schema to an AsyncApi schema
      */
@@ -138,13 +145,15 @@ public class SwaggerSchemaMapper {
 
         List<?> anEnum = swaggerSchema.getEnum();
         if (anEnum != null) {
-            List<String> enumStringValues =
-                    anEnum.stream().map(Object::toString).collect(Collectors.toCollection(ArrayList::new));
+            List<String> enumStringValues = anEnum.stream()
+                    .map(ExampleFormatter::processEnumExample)
+                    .map(Object::toString)
+                    .collect(Collectors.toCollection(ArrayList::new));
             if (isNullable) {
                 enumStringValues.add(null);
             }
             if (enumStringValues.size() == 1) {
-                builder.constValue(anEnum.get(0));
+                builder.constValue(enumStringValues.get(0));
             } else {
                 builder.enumValues(enumStringValues);
             }
@@ -152,13 +161,13 @@ public class SwaggerSchemaMapper {
 
         Object example = swaggerSchema.getExample();
         if (example != null) {
-            builder.examples(List.of(ExampleFormatter.processExampleObject(example)));
+            builder.examples(List.of(processExample(swaggerSchema, example)));
         }
 
         List<?> examples = swaggerSchema.getExamples();
         if (examples != null && !examples.isEmpty()) {
             List<Object> processedExamples = examples.stream()
-                    .map(ExampleFormatter::processExampleObject)
+                    .map(value -> processExample(swaggerSchema, value))
                     .collect(Collectors.toList());
             builder.examples(processedExamples);
         }

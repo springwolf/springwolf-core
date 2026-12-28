@@ -138,6 +138,9 @@ public class DefaultSchemaWalker<T, R> implements SchemaWalker<R> {
         }
 
         Object processedExampleObject = ExampleFormatter.processExampleObject(exampleValue);
+        if (schema.getEnum() != null) {
+            processedExampleObject = ExampleFormatter.processEnumExample(exampleValue);
+        }
         if (processedExampleObject != exampleValue && processedExampleObject instanceof String processedExampleString) {
             return exampleValueGenerator.createStringExample(processedExampleString, schema);
         }
@@ -238,7 +241,11 @@ public class DefaultSchemaWalker<T, R> implements SchemaWalker<R> {
     private String getFirstEnumValue(Schema<?> schema) {
         List<?> enums = schema.getEnum();
         if (enums != null) {
-            return enums.stream().findFirst().map(Object::toString).orElse(null);
+            return enums.stream()
+                    .findFirst()
+                    .map(ExampleFormatter::processEnumExample)
+                    .map(Object::toString)
+                    .orElse(null);
         }
         return null;
     }
