@@ -28,7 +28,7 @@ spring-cloud = "2026.0.0" # not managed by spring-boot-dependencies
 spring-cloud-stream = "5.1.1" # not managed by spring-boot-dependencies
 
 [libraries]
-amqp-client = "com.rabbitmq:amqp-client:5.38.0"
+amqp-client = "com.rabbitmq:amqp-client:5.39.0"
 assertj-core = "org.assertj:assertj-core:3.27.7"
 avro = "org.apache.avro:avro:1.12.2"
 awaitility = "org.awaitility:awaitility:4.4.0"
