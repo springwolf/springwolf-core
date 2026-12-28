@@ -51,8 +51,8 @@ importers:
         specifier: ^22.1.1
         version: 22.1.1(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2))(@angular/platform-browser@22.3.2(@angular/animations@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2)))(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.2)))(marked@18.0.5)(rxjs@7.8.2)
       prism-code-editor:
-        specifier: ^5.4.0
-        version: 5.4.0
+        specifier: ^5.4.1
+        version: 5.4.1
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -3643,8 +3643,8 @@ packages:
     resolution: {integrity: sha512-byhRAPguVKMQIj4kjJwJ5lAskVhfuiSdiYl/aLTWpgkGEmic2jYhJh1yE9ih8Ox44Xg9ccCT11/S6QrzSJuNrg==}
     engines: {node: ^18.14.0 || ^20.0.0 || ^22.0.0 || >=24.0.0}
 
-  prism-code-editor@5.4.0:
-    resolution: {integrity: sha512-8y4SdQxwHa/lnxIbFf2w8N2D1OwxcskDRw774ov4XEEa1e5alqqrAZk08YXgaxisc1RuJdFbCTI+4tU3Plljqw==}
+  prism-code-editor@5.4.1:
+    resolution: {integrity: sha512-T+09RYUOu9GVBh+tCWfF7WOE/1oRpdjLhs4qzzYSMbA8uGFQMSLRhR/KkrIvXf5nqR1v0GOCElbHbC9CHIFnKg==}
     peerDependencies:
       emmet: ^2.0.0
     peerDependenciesMeta:
@@ -8171,7 +8171,7 @@ snapshots:
       '@jest/schemas': 30.5.0
       ansi-styles: 5.2.0
 
-  prism-code-editor@5.4.0: {}
+  prism-code-editor@5.4.1: {}
 
   proc-log@7.0.0: {}
 
