@@ -9,11 +9,10 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
@@ -29,7 +28,7 @@ class SpringwolfAmqpPublisherIntegrationTest {
     @LocalServerPort
     private int port;
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestClient restClient = RestClient.create();
 
     @Autowired
     private JsonMapper jsonMapper;
@@ -45,20 +44,19 @@ class SpringwolfAmqpPublisherIntegrationTest {
                 "headers", Map.of("header", "header-value"),
                 "type", String.class.getCanonicalName(),
                 "payload", "\"payload\"");
-        HttpEntity<String> request = toRequest(message);
+        String body = jsonMapper.writeValueAsString(message);
 
         // when
-        restTemplate.postForObject(url("/springwolf/plugin/amqp/publish?topic=example-topic"), request, String.class);
+        restClient
+                .post()
+                .uri(url("/springwolf/plugin/amqp/publish?topic=example-topic"))
+                .body(body)
+                .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .retrieve()
+                .body(String.class);
 
         // then
         verify(rabbitTemplate).convertAndSend(eq(""), eq("example-topic"), eq("payload"));
-    }
-
-    private HttpEntity<String> toRequest(Object message) {
-        String body = jsonMapper.writeValueAsString(message);
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        return new HttpEntity<>(body, headers);
     }
 
     private String url(String path) {

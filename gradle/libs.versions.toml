@@ -2,6 +2,7 @@
 activemq = "6.4.0"
 cutterslade-analyze = "1.10.0"
 docker-spring-boot = "10.0.0"
+extra-java-module-info = "1.14.2"
 gradle-nexus-publish-plugin = "2.0.0"
 io-awspring-cloud = "4.2.2"
 io-confluent = "8.3.0"
@@ -116,6 +117,7 @@ testcontainers-localstack = { module = "org.testcontainers:localstack", version.
 avro = { id = "com.github.davidmc24.gradle.plugin.avro", version = "1.9.1" }
 cutterslade-analyze = { id = "ca.cutterslade.analyze", version.ref = "cutterslade-analyze" }
 docker-spring-boot = { id = "com.bmuschko.docker-spring-boot-application", version.ref = "docker-spring-boot" }
+extra-java-module-info = { id = "org.gradlex.extra-java-module-info", version.ref = "extra-java-module-info" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 nexus-publish = { id = "io.github.gradle-nexus.publish-plugin", version.ref = "gradle-nexus-publish-plugin" }

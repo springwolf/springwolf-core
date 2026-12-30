@@ -9,6 +9,8 @@ plugins {
 }
 
 dependencies {
+    permitUsedUndeclared libs.lombok
+
     runtimeOnly project(":springwolf-core")
     runtimeOnly project(":springwolf-web")
 
